@@ -15,11 +15,20 @@ async function manipularEnvioFormulario(evento) {
     const inputConteudo = document.getElementById('pensamento-conteudo').value;
     const inputAutoria = document.getElementById('pensamento-autoria').value;
     try {
+        if (id) {
+            await api.editarPensamento({
+                id: id,
+                conteudo: inputConteudo,
+                autoria: inputAutoria
+            })
+        } else {
         await api.salvarPensamento({
             conteudo: inputConteudo,
             autoria: inputAutoria
         })
         ui.renderiarPensamentos();
+        form.reset();
+        }
     }
     catch {
         alert('Não foi possível salvar o pensamento, tente novamente mais tarde.')

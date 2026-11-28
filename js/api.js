@@ -17,7 +17,6 @@ const api = {
             const response = await fetch('http://localhost:3000/pensamentos');
             // O método json() é usado para analisar a resposta da requisição e convertê-la em um objeto JavaScript.
             const pensamentos = await response.json();
-            console.log('Pensamentos recebidos:', pensamentos);
             return pensamentos;
         }
         catch {
@@ -45,23 +44,43 @@ const api = {
                 },
                 body: JSON.stringify(pensamento)
             });
-            return response.json();
+            return await response.json();
         }
         catch {
             alert('Não foi possível salvar o pensamento, tente novamente mais tarde.')
         }
     },
 
+    /**
+     * Busca um pensamento específico pelo seu identificador.
+     *
+     * Envia uma requisição GET para o endpoint `/pensamentos/{id}` e
+     * converte a resposta da API para um objeto JavaScript.
+     *
+     * @async
+     * @param {string|number} id - Identificador do pensamento a ser buscado.
+     * @returns {Promise<object|undefined>} Uma promessa que retorna o pensamento
+     * encontrado pela API. Retorna `undefined` em caso de erro.
+     */
     async buscarPensamentoPorId(id) {
         try {
             const response = await fetch(`http://localhost:3000/pensamentos/${id}`);
-            return response.json();
+            return await response.json();
         }
         catch {
             alert('Não foi possível buscar o pensamento, tente novamente mais tarde.')
         } 
     },
 
+    /**
+     * Edita um pensamento existente no servidor.
+     * Envia uma requisição PUT para o endpoint `/pensamentos/{id}`, convertendo
+     * o objeto recebido em JSON e enviando-o no corpo da requisição.
+     * @async
+     * @param {object} pensamento - Dados do pensamento que será editado.
+     * @returns {Promise<object|undefined>} Uma promessa que retorna o pensamento
+     * editado pela API. Retorna `undefined` em caso de erro.
+     */
     async editarPensamento(pensamento) {
         try {
             const response = await fetch(`http://localhost:3000/pensamentos/${pensamento.id}`, {
@@ -71,7 +90,7 @@ const api = {
                 },
                 body: JSON.stringify(pensamento)
             });
-            return response.json();
+            return await response.json();
         }
         catch {
             alert('Não foi possível editar o pensamento, tente novamente mais tarde.')
