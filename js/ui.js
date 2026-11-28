@@ -56,9 +56,26 @@ const ui = {
         iconeEditar.alt = 'Ícone de editar';
         botaoEditar.appendChild(iconeEditar);
 
+        const botaoDeletar = document.createElement('button');
+        botaoDeletar.classList.add('botao-excluir');
+        botaoDeletar.addEventListener('click', async () => {
+            try {
+                await api.deletarPensamento(pensamento.id);
+                ui.renderiarPensamentos();
+            } catch (error) {
+                alert('Não foi possível deletar o pensamento, tente novamente mais tarde.');
+            }
+        });
+
+        const iconeDeletar = document.createElement('img');
+        iconeDeletar.src = 'assets/imagens/icone-excluir.png';
+        iconeDeletar.alt = 'Ícone de excluir';
+        botaoDeletar.appendChild(iconeDeletar);
+
         const icones = document.createElement('div');
         icones.classList.add('icones');
         icones.appendChild(botaoEditar);
+        icones.appendChild(botaoDeletar);
 
         liPensamento.appendChild(iconeAspas);
         liPensamento.appendChild(divConteudo);

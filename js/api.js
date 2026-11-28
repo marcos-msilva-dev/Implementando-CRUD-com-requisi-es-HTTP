@@ -95,6 +95,25 @@ const api = {
         catch {
             alert('Não foi possível editar o pensamento, tente novamente mais tarde.')
         }
+    },
+
+    /**
+     * Deleta um pensamento existente no servidor.
+     * Envia uma requisição DELETE para o endpoint `/pensamentos/{id}`.
+     * @async
+     * @param {string|number} id - Identificador do pensamento a ser deletado.
+     * @returns {Promise<object|undefined>} Uma promessa que retorna a resposta
+     * da API após a exclusão do pensamento. Retorna `undefined` em caso de erro.
+     */
+    async deletarPensamento(id) {
+        try {
+            const response = await fetch(`http://localhost:3000/pensamentos/${id}`, {
+                method: 'DELETE'
+            });
+            return await response.json();
+        } catch (error) {
+            alert('Não foi possível deletar o pensamento, tente novamente mais tarde.');
+        }
     }
 }
 
