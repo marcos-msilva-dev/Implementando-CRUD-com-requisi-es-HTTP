@@ -2,23 +2,41 @@ import api from './api.js';
 
 const ui = {
     async renderiarPensamentos() {
-        const listaPensamentos = document.getElementById('lista-pensamentos');
-
         try {
             const pensamentos = await api.buscarPensamentos();
-            pensamentos.forEach(pensamento => {
-                listaPensamentos.innerHTML += `
-                    <li class="li-pensamento" data-id="${pensamento.id}">
-                    <img src="assets/imagens/aspas-azuis.png" alt="Aspas azuis" class="icone-aspas">
-                    <div class="pensamento-conteudo">${pensamento.conteudo}</div>
-                    <div class="pensamento-autoria">${pensamento.autoria}</div>
-                    </li>
-                `
-            })
+            const listaPensamentos = document.getElementById('lista-pensamentos');
+            listaPensamentos.replaceChildren();
+            pensamentos.forEach(ui.adicionarPensamento);
         }
         catch {
-
+            alert('Não foi possível buscar os pensamentos, tente novamente mais tarde.')
         }
+    },
+
+    adicionarPensamento(pensamento) {
+        const listaPensamentos = document.getElementById('lista-pensamentos');
+        const liPensamento = document.createElement('li');
+
+        liPensamento.classList.add('li-pensamento');
+        liPensamento.setAttribute('data-id', pensamento.id);
+
+        const iconeAspas = document.createElement('img');
+        iconeAspas.src = 'assets/imagens/aspas-azuis.png';
+        iconeAspas.alt = 'Aspas azuis';
+        iconeAspas.classList.add('icone-aspas');
+
+        const divConteudo = document.createElement('div');
+        divConteudo.classList.add('pensamento-conteudo');
+        divConteudo.textContent = pensamento.conteudo;
+
+        const divAutoria = document.createElement('div');
+        divAutoria.classList.add('pensamento-autoria');
+        divAutoria.textContent = pensamento.autoria;
+
+        liPensamento.appendChild(iconeAspas);
+        liPensamento.appendChild(divConteudo);
+        liPensamento.appendChild(divAutoria);
+        listaPensamentos.appendChild(liPensamento);
     }
 }
 
