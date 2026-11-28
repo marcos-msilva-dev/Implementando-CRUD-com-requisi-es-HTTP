@@ -9,13 +9,21 @@ const ui = {
      * @returns {Promise<void>} Uma promessa que é concluída após a atualização da interface.
      */
     async renderiarPensamentos() {
+        const listaPensamentos = document.getElementById("lista-pensamentos");
+        const mensagemVazia = document.getElementById("mensagem-vazia");
+        listaPensamentos.innerHTML = ""
         try {
             const pensamentos = await api.buscarPensamentos();
-            const listaPensamentos = document.getElementById('lista-pensamentos');
-            listaPensamentos.replaceChildren();
-            pensamentos.forEach(ui.adicionarPensamento);
+            if (pensamentos.length === 0){
+                mensagemVazia.style.display = "block";
+            }else{
+                mensagemVazia.style.display = "none";
+                listaPensamentos.replaceChildren()
+                pensamentos.forEach(ui.adicionarPensamento)
+            }
         }
         catch {
+            mensagemVazia.style.display = "block";
             alert('Não foi possível buscar os pensamentos, tente novamente mais tarde.')
         }
     },

@@ -1,3 +1,5 @@
+const URL_BASE = "http://localhost:3000"
+
 const api = {
     /**
      * Busca todos os pensamentos cadastrados no servidor.
@@ -6,22 +8,14 @@ const api = {
      * converte a resposta da API para objetos JavaScript.
      *
      * @async
-     * @returns {Promise<Array<object>|undefined>} Uma promessa que retorna
-     * os pensamentos recebidos da API. Retorna `undefined` em caso de erro.
+     * @returns {Promise<Array<object>>} Uma promessa que retorna os pensamentos recebidos da API.
      */
     async buscarPensamentos() {
-        try {
-            // featch é uma função nativa do JS que faz requisições HTTP. 
-            // Ela retorna uma Promise, que é um objeto que representa a eventual conclusão (ou falha) 
-            // de uma operação assíncrona e seu valor resultante.
-            const response = await fetch('http://localhost:3000/pensamentos');
-            // O método json() é usado para analisar a resposta da requisição e convertê-la em um objeto JavaScript.
-            const pensamentos = await response.json();
-            return pensamentos;
-        }
-        catch {
-            alert('Não foi possível buscar os pensamentos, tente novamente mais tarde.')
-        }
+        // fetch rejeita a promessa em erros de conexão; a interface trata a falha e exibe a mensagem vazia.
+        const response = await fetch(`${URL_BASE}/pensamentos`);
+        // O método json() converte a resposta da requisição em um objeto JavaScript.
+        const pensamentos = await response.json();
+        return pensamentos;
     },
 
     /**
@@ -37,7 +31,7 @@ const api = {
      */
     async salvarPensamento(pensamento) {
         try {
-            const response = await fetch('http://localhost:3000/pensamentos', {
+            const response = await fetch(`${URL_BASE}/pensamentos`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -64,7 +58,7 @@ const api = {
      */
     async buscarPensamentoPorId(id) {
         try {
-            const response = await fetch(`http://localhost:3000/pensamentos/${id}`);
+            const response = await fetch(`${URL_BASE}/pensamentos/${id}`);
             return await response.json();
         }
         catch {
@@ -83,7 +77,7 @@ const api = {
      */
     async editarPensamento(pensamento) {
         try {
-            const response = await fetch(`http://localhost:3000/pensamentos/${pensamento.id}`, {
+            const response = await fetch(`${URL_BASE}/pensamentos/${pensamento.id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json'
@@ -107,7 +101,7 @@ const api = {
      */
     async deletarPensamento(id) {
         try {
-            const response = await fetch(`http://localhost:3000/pensamentos/${id}`, {
+            const response = await fetch(`${URL_BASE}/pensamentos/${id}`, {
                 method: 'DELETE'
             });
             return await response.json();
