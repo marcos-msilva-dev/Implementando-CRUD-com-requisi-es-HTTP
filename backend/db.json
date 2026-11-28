@@ -27,7 +27,7 @@
     },
     {
       "id": "9f3c",
-      "conteudo": "Você não é todo mundo!",
+      "conteudo": "Você é todo mundo!",
       "autoria": "Mãe"
     },
     {
@@ -64,16 +64,6 @@
       "id": "4d2e",
       "conteudo": "Se eu for aí e achar, eu esfrego na sua cara!",
       "autoria": "Mãe"
-    },
-    {
-      "conteudo": "           teste da silva",
-      "autoria": "qlçskjfaçlskdjfaç",
-      "id": "91HJMSx9vYI"
-    },
-    {
-      "conteudo": "          teste 2 ",
-      "autoria": "asdfasdfasdf",
-      "id": "SAma7Jg0SlY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
